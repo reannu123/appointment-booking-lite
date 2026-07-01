@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id                     String   @id @default(cuid())
+  customerName           String
+  email                  String?
+  phone                  String?
+  serviceId              String
+  preferredDate          String
+  preferredTime          String
+  preferredContactMethod String
+  notes                  String
+  status                 String   @default("REQUESTED")
+  source                 String   @default("website")
+  ipHash                 String?
+  userAgent              String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([status, preferredDate, preferredTime])
+  @@index([preferredDate, preferredTime])
+  @@index([createdAt])
+}
