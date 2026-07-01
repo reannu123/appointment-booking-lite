@@ -91,7 +91,9 @@ The selected public deployment target is:
 
 Deployment config lives in `deploy.pm-docker.yaml` and `compose.deploy.yaml`.
 The live deployment uses a persisted SQLite directory under
-`/docker/appdata/appointment-booking-lite/sqlite`.
+`/docker/appdata/appointment-booking-lite/sqlite`. The production container
+runs as UID/GID `1001`, so that host directory must be writable by `1001:1001`
+before the service starts.
 
 ## API
 

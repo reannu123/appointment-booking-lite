@@ -34,6 +34,11 @@ npm run db:reset
 npm run db:seed
 ```
 
+For the checked-in `pm-docker` deployment, SQLite is persisted at
+`/docker/appdata/appointment-booking-lite/sqlite`. The production image runs as
+UID/GID `1001`, so the host directory should be owned by or writable by
+`1001:1001` before the container starts.
+
 ## V1 Limits
 
 - SQLite is appropriate for this single-process demo, not for multi-instance

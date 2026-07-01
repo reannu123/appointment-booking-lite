@@ -80,15 +80,12 @@ Keep no more than three tasks here.
 - [ ] [Dev] SMS reminders.
 - [ ] [Dev] Multi-staff scheduling.
 - [ ] [Dev] Customer accounts.
-- [ ] [DevOps] Public deployment at `https://booking.reannu.dev`.
 - [ ] [Dev] Re-run `npm audit --omit=dev` and upgrade Next when a stable
       release resolves its bundled PostCSS advisory.
-- [ ] [DevOps] Initialize git, create the GitHub repository, push the local v1,
-      and confirm the CI workflow plus GHCR image publish run successfully.
 
 ## Blocked
 
-- None for the local v1 stopping point.
+- None for the public v1 stopping point.
 
 ## Done
 
@@ -111,3 +108,17 @@ Keep no more than three tasks here.
   `docker compose -f compose.prod.yaml config --quiet`, and a production
   Docker smoke on port 3023 passed; `/api/health` returned `ok`, and the smoke
   stack was cleaned up.
+- 2026-07-01 GitHub/GHCR verification: public repository created and pushed at
+  `https://github.com/reannu123/appointment-booking-lite`; CI run
+  `28522853390` passed `verify` and `publish-image`; GHCR published
+  `ghcr.io/reannu123/appointment-booking-lite:main`.
+- 2026-07-01 deployment verification: `pm-docker` Compose service
+  `appointment-booking-lite-app-1` is healthy on host port `3026`, local
+  `/api/health` returns `ok`, NPM proxy host `33` routes
+  `booking.reannu.dev` to `192.168.0.125:3026`, and the public demo renders at
+  `https://booking.reannu.dev/`.
+- 2026-07-01 dashboard/portfolio verification: Homepage includes Appointment
+  Booking Lite under Portfolio Apps after backup
+  `/docker/appdata/homepage/backups/*.20260701-141948.bak`; the legacy
+  portfolio website source was updated with the booking demo card and pushed
+  in commit `edb9836`.
